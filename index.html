@@ -138,8 +138,8 @@ function mari(){let c=cvs(40),x=c.getContext('2d');x.translate(20,20);
 x.fillStyle='#9a4a08';x.beginPath();x.arc(0,0,3,0,7);x.fill();return c.toDataURL()}
 const RW=rose('#d9546f','#6e1f2f'),RB=rose('#fff0f0','#e58a9d'),RWb=rose('#d9546f','#6e1f2f',12),RBb=rose('#fff0f0','#e58a9d',12),MG=mari();
 [['b',{left:'-34px',top:'8%'},120,.05,5,10],['b',{right:'-40px',top:'36%'},140,.07,6,-20],['b',{left:'-26px',bottom:'14%'},110,.04,5,30],['b',{right:'-24px',bottom:'-24px'},130,.06,4,0],
-['f',{left:'-44px',top:'24%'},105,.18,0,15],['f',{right:'-48px',top:'58%'},115,.22,0,-30],['f',{left:'-36px',bottom:'-34px'},150,.12,0,40],['f',{right:'-36px',bottom:'-40px'},150,.15,0,-10],['f',{left:'-90px',bottom:'30%'},200,.3,5,0]].forEach(([L,p,s,k,bl,r],i)=>{
-let w=document.createElement('div'),h=document.createElement('div'),m=new Image();w.className='rz';w.dataset.k=k;Object.assign(w.style,p,{width:s+'px',height:s+'px'});h.className='sw';h.style.animationDelay=-i*1.3+'s';m.src=bl?(i%2?RBb:RWb):(i%2?RB:RW);m.alt='';m.style.cssText=`transform:rotate(${r}deg);animation-delay:${i*.25}s`;h.appendChild(m);w.appendChild(h);$('#'+L).appendChild(w)});
+['f',{left:'-44px',top:'24%'},105,.18,0,15],['f',{right:'-48px',top:'58%'},115,.22,0,-30],['f',{left:'-36px',bottom:'-34px'},150,.12,0,40],['f',{right:'-36px',bottom:'-40px'},150,.15,0,-10],['f',{right:'-40px',top:'10%'},120,.2,0,-15,1],['f',{left:'-38px',top:'46%'},115,.17,0,20,0]].forEach(([L,p,s,k,bl,r,pk],i)=>{
+let w=document.createElement('div'),h=document.createElement('div'),m=new Image();w.className='rz';w.dataset.k=k;Object.assign(w.style,p,{width:s+'px',height:s+'px'});h.className='sw';h.style.animationDelay=-i*1.3+'s';let pn=pk??i%2;m.src=bl?(pn?RBb:RWb):(pn?RB:RW);m.alt='';m.style.cssText=`transform:rotate(${r}deg);animation-delay:${i*.25}s`;h.appendChild(m);w.appendChild(h);$('#'+L).appendChild(w)});
 for(let i=0;i<7;i++){let s=document.createElement('div'),c=document.createElement('div');s.className='st';s.style.left=2+i*15.5+'%';c.className='ch';c.style.cssText=`height:${28+(i*37%36)}px;background-image:url(${MG});animation-duration:${2.6+i*.35}s;animation-delay:${-i}s`;s.appendChild(c);$('#mg').appendChild(s)}
 const rz=$$('.rz'),sts=$$('.st');let ly=0,sv2=0,run=0;
 function stp(){let y=scrollY;sv2=sv2*.92+(y-ly)*.35;ly=y;rz.forEach(e=>e.style.transform=`translate3d(0,${-y*e.dataset.k}px,0)`);let r=Math.max(-16,Math.min(16,sv2*.6));sts.forEach((s,i)=>s.style.transform=`rotate(${r*(1+i%3*.2)}deg)`);if(Math.abs(sv2)>.05)requestAnimationFrame(stp);else run=0}
@@ -148,10 +148,10 @@ addEventListener('scroll',()=>{if(!run){run=1;requestAnimationFrame(stp)}},{pass
 const FN=[
 ['Haldi','Wed · 09 Dec 2026','10:00 AM onwards','Kalia Residence','🌼','linear-gradient(#ffe27a,#ffbf55)'],
 ['Mehendi & Sangeet','Wed · 09 Dec 2026','4:00 PM onwards','Kalia Residence','💃','linear-gradient(#e5c4ee,#f7b6c8)'],
-['Shagun & Engagement','Thu · 10 Dec 2026','12:00 PM onwards','Second Wife Restaurant','💍','linear-gradient(#ffd9b0,#e58a8a)'],
+['Shagun & Engagement','Thu · 10 Dec 2026','12:00 PM onwards','Second Wife Restaurant, Gonda, U.P.','💍','linear-gradient(#ffd9b0,#e58a8a)'],
 ['Sehrabandi & Baarat','Fri · 11 Dec 2026','5:00 PM onwards','Kalia Residence','🐎','linear-gradient(#f8c9a0,#d9776f)'],
 ['Wedding & Phere','Fri · 11 Dec 2026','7:30 PM onwards','The Sharma Hotel, Civil Lines, Gonda, U.P.','🔥','linear-gradient(#ffdca8,#f3a58f)'],
-['Bidaai','Fri · 12 Dec 2026','5:00 AM','The Sharma Hotel, Civil Lines, Gonda, U.P.','🙏','linear-gradient(#f7d6c4,#e9b0a8)']];
+['Bidaai','Sat · 12 Dec 2026','5:00 AM','The Sharma Hotel, Civil Lines, Gonda, U.P.','🙏','linear-gradient(#f7d6c4,#e9b0a8)']];
 const esc=s=>s.replace(/&/g,'&amp;');
 $('#c1').innerHTML=FN.map(f=>`<div class="cd"><div class="sn" style="background:${f[5]}">${f[4]}</div><div class="ic om">${f[4]}</div><h3${f[0].length>14?' style="font-size:23px"':''}>${esc(f[0])}</h3><p class="dy">${f[1]}</p><p>⏰ ${f[2]}</p><p>📍 ${f[3]}</p></div>`).join('');
 function car(root,dots){let it=[...root.children],n=it.length,i=0,x0=null;dots.innerHTML=it.map(()=>'<i></i>').join('');

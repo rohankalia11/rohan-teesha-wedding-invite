@@ -146,12 +146,12 @@ function stp(){let y=scrollY;sv2=sv2*.92+(y-ly)*.35;ly=y;rz.forEach(e=>e.style.t
 addEventListener('scroll',()=>{if(!run){run=1;requestAnimationFrame(stp)}},{passive:true});
 // EDIT HERE: [name, date, time, venue, emoji, gradient]
 const FN=[
-['Haldi',TBA,TBA,'Kalia Residence','🌼','linear-gradient(#ffe27a,#ffbf55)'],
-['Mehendi & Sangeet',TBA,TBA,'Kalia Residence','💃','linear-gradient(#e5c4ee,#f7b6c8)'],
+['Haldi','Wed · 09 Dec 2026','10:00 AM onwards','Kalia Residence','🌼','linear-gradient(#ffe27a,#ffbf55)'],
+['Mehendi & Sangeet','Wed · 09 Dec 2026','4:00 PM onwards','Kalia Residence','💃','linear-gradient(#e5c4ee,#f7b6c8)'],
 ['Shagun & Engagement','Thu · 10 Dec 2026','12:00 PM onwards','Second Wife Restaurant','💍','linear-gradient(#ffd9b0,#e58a8a)'],
-['Sehrabandi & Baarat',TBA,TBA,TBA,'🐎','linear-gradient(#f8c9a0,#d9776f)'],
+['Sehrabandi & Baarat','Fri · 11 Dec 2026','5:00 PM onwards','Kalia Residence','🐎','linear-gradient(#f8c9a0,#d9776f)'],
 ['Wedding & Phere','Fri · 11 Dec 2026','7:30 PM onwards','The Sharma Hotel, Civil Lines, Gonda, U.P.','🔥','linear-gradient(#ffdca8,#f3a58f)'],
-['Bidaai',TBA,TBA,TBA,'🙏','linear-gradient(#f7d6c4,#e9b0a8)']];
+['Bidaai','Fri · 12 Dec 2026','5:00 AM','The Sharma Hotel, Civil Lines, Gonda, U.P.','🙏','linear-gradient(#f7d6c4,#e9b0a8)']];
 const esc=s=>s.replace(/&/g,'&amp;');
 $('#c1').innerHTML=FN.map(f=>`<div class="cd"><div class="sn" style="background:${f[5]}">${f[4]}</div><div class="ic om">${f[4]}</div><h3${f[0].length>14?' style="font-size:23px"':''}>${esc(f[0])}</h3><p class="dy">${f[1]}</p><p>⏰ ${f[2]}</p><p>📍 ${f[3]}</p></div>`).join('');
 function car(root,dots){let it=[...root.children],n=it.length,i=0,x0=null;dots.innerHTML=it.map(()=>'<i></i>').join('');

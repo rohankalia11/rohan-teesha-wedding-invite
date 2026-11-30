@@ -32,7 +32,7 @@ jobs:
           elif [ -f index.html ]; then
             cp index.html _site/
           else
-            echo "index.html not found. Add it to the repository root or to a site/ folder."
+            echo "index.html not found."
             exit 1
           fi
           touch _site/.nojekyll
@@ -45,4 +45,6 @@ jobs:
         with:
           path: ./_site
 
-      - name:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

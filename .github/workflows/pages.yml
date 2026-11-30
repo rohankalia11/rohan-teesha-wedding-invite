@@ -24,13 +24,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          if [ -f site/index.html ]; then
+            cp -r site/. _site/
+          elif [ -f index.html ]; then
+            cp index.html _site/
+          else
+            echo "index.html not found."
+            exit 1
+          fi
+          touch _site/.nojekyll
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site folder
+      - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./site
+          path: ./_site
 
       - name: Deploy
         id: deployment
